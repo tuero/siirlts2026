@@ -1,0 +1,3 @@
+add_executable(cluster_analysis cluster_analysis.cpp)
+target_link_libraries(cluster_analysis libpolicyts::libpolicyts)
+target_compile_features(cluster_analysis PUBLIC cxx_std_23)

@@ -1,0 +1,27 @@
+{
+  "default-registry": {
+    "kind": "git",
+    "baseline": "81ded1ca9f81437a39dc520c653f3006953308f3",
+    "repository": "https://github.com/microsoft/vcpkg"
+  },
+  "registries": [
+    {
+      "kind": "artifact",
+      "location": "https://github.com/microsoft/vcpkg-ce-catalog/archive/refs/heads/main.zip",
+      "name": "microsoft"
+    },
+    {
+      "kind": "git",
+      "baseline": "731a1b36d1fdb5d145198fefa9180004eed83543",
+      "reference": "master",
+      "repository": "https://github.com/tuero/vcpkg-registry",
+      "packages": [
+        "libpolicyts",
+        "boulderdash",
+        "craftworld",
+        "sokoban",
+        "tsp"
+      ]
+    }
+  ]
+}

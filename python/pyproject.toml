@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "siirlts"
+version = "1.0.0"
+description = "Structure-Induced Information for Rerooting Levin Tree Search"
+dependencies = [
+    "numpy",
+    "torch",
+    "pandas",
+    "libpolicyts @ git+https://github.com/tuero/libpolicyts-py",
+    "pyboulderdash @ git+https://github.com/tuero/boulderdash_cpp",
+    "pycraftworld @ git+https://github.com/tuero/craftworld_cpp_v2",
+    "pysokoban @ git+https://github.com/tuero/sokoban_cpp",
+    "pytsp @ git+https://github.com/tuero/tsp_cpp",
+]

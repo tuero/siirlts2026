@@ -1,0 +1,16 @@
+{
+  "reportAny": false,
+  "reportUnusedCallResult": false,
+  "reportMissingModuleSource": false,
+  "reportImplicitOverride": false,
+  "reportUnknownMemberType": false,
+  "reportUnusedParameter": false,
+  "reportUntypedFunctionDecorator": false,
+  "reportUninitializedInstanceVariable": false,
+  "reportIgnoreCommentWithoutRule": false,
+  "reportPrivateUsage": false,
+  "reportUnreachable": false,
+  "reportUnannotatedClassAttribute": false,
+  "reportImplicitRelativeImport": false,
+  "reportMissingTypeStubs": false
+}
