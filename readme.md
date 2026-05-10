@@ -127,7 +127,7 @@ After training a model, run the test script which follows similar arguments:
     --alpha=10
 ```
 
-### Addtion Environments
+### Additional Environments
 Each algorithm is templated with a `concept` which must be satisfied for the environment to be used in the algorithm.
 ```cpp
 using Observation = std::vector<float>;
