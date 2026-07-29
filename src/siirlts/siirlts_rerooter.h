@@ -164,42 +164,10 @@ public:
 
     ) -> double
     {
-        auto compute_clustering_weight = [&]() -> double {
-            bool has_cluster = id_to_cluster.contains(state_to_id.at(&node));
-            auto cluster_id = has_cluster ? id_to_cluster[state_to_id.at(&node)] : -1;
-            double parent_w_cluster = node_id_to_w_cluster[node.parent->id];
-
-            switch (weight_mode) {
-            // All non-root nodes get weight of zero
-            case WeightMode::Zeros:
-                return 0;
-            // 1/count if has cluster id, 0 otherwise
-            case WeightMode::ClosedCount:
-            case WeightMode::OpenCount:
-            case WeightMode::AllCount:
-                return !has_cluster ? 0 : 1.0 / cluster_id_expansion_count_map[cluster_id];
-            // Incremented 1/count if has cluster id, otherwise 0
-            case WeightMode::ClosedCountIncrement:
-            case WeightMode::OpenCountIncrement:
-            case WeightMode::AllCountIncrement:
-                return !has_cluster ? 0 : 1.0 / (++cluster_id_expansion_count_map[cluster_id]);
-            // Incremented 1/count if has cluster id, otherwise incremented parents weight
-            case WeightMode::AllCountParentIncrement:
-            case WeightMode::OpenCountParentIncrement:
-            case WeightMode::ClosedCountParentIncrement:
-                // Optimization trick
-                return !has_cluster ? parent_w_cluster / (parent_w_cluster + 1)
-                                    : 1.0 / (++cluster_id_expansion_count_map[cluster_id]);
-            case WeightMode::AllCountParent:
-                return !has_cluster ? parent_w_cluster : 1.0 / cluster_id_expansion_count_map[cluster_id];
-            }
-            std::unreachable();
-        };
-
         // Weights (ensure root gets weight of 1)
         bool is_root = !node.parent;
-        double wa = is_root ? 1.0 : ua * compute_clustering_weight();
-        double wb = is_root ? 1.0 : ub * std::exp(-alpha * node.h / base_h);
+        double wa = is_root ? 1.0 : ua * compute_clustering_weight(node);       // Cluster rerooter
+        double wb = is_root ? 1.0 : ub * std::exp(-alpha * node.h / base_h);    // Heuristic rerooter
         cw_cluster += wa;
         cw_heuristic += wb;
 
@@ -347,6 +315,39 @@ private:
             break;
         }
     }
+
+    auto compute_clustering_weight(const libpts::algorithm::rlts::Node<EnvT> &node) -> double
+    {
+        bool has_cluster = id_to_cluster.contains(state_to_id.at(&node));
+        auto cluster_id = has_cluster ? id_to_cluster[state_to_id.at(&node)] : -1;
+        double parent_w_cluster = node_id_to_w_cluster[node.parent->id];
+
+        switch (weight_mode) {
+        // All non-root nodes get weight of zero
+        case WeightMode::Zeros:
+            return 0;
+        // 1/count if has cluster id, 0 otherwise
+        case WeightMode::ClosedCount:
+        case WeightMode::OpenCount:
+        case WeightMode::AllCount:
+            return !has_cluster ? 0 : 1.0 / cluster_id_expansion_count_map[cluster_id];
+        // Incremented 1/count if has cluster id, otherwise 0
+        case WeightMode::ClosedCountIncrement:
+        case WeightMode::OpenCountIncrement:
+        case WeightMode::AllCountIncrement:
+            return !has_cluster ? 0 : 1.0 / (++cluster_id_expansion_count_map[cluster_id]);
+        // Incremented 1/count if has cluster id, otherwise incremented parents weight
+        case WeightMode::AllCountParentIncrement:
+        case WeightMode::OpenCountParentIncrement:
+        case WeightMode::ClosedCountParentIncrement:
+            // Optimization trick
+            return !has_cluster ? parent_w_cluster / (parent_w_cluster + 1)
+                                : 1.0 / (++cluster_id_expansion_count_map[cluster_id]);
+        case WeightMode::AllCountParent:
+            return !has_cluster ? parent_w_cluster : 1.0 / cluster_id_expansion_count_map[cluster_id];
+        }
+        std::unreachable();
+    };
 
     // Args during construction
     RobustMode robust_mode;

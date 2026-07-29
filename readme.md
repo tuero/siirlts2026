@@ -17,7 +17,8 @@ The problem files for each environment is in the `problems/` directory.
 
 
 ## Published Results
-- The experimental data for all training and testing runs can be found [here](https://drive.google.com/file/d/1TjhRjObGMx_23TEDkyPtFEug7IhgvXyH). Download the zip file into `experiments/`, and unzip so that the directory structure is `experiments/siirlts2026/`
+- The model checkpoints and experimental data for all training and testing runs can be found [here](https://drive.google.com/file/d/1Go8HqTZdhwNB5xvnPRSJQZDza_F2qkzs). Download the zip file into `experiments/`, and unzip so that the directory structure is `experiments/siirlts2026/`
+- For a smaller download containing only the experimental training and testing runs (no model checkpoints), download [here](https://drive.google.com/file/d/1TjhRjObGMx_23TEDkyPtFEug7IhgvXyH).
 - `runs/` contains a text file for the runs which produced these results (you may want to change the cuda device number depending on your hardware setup)
 - `notebooks/` contains the a notebook to create the plots and tables
 - Note that not all algorithms are 100% deterministic
@@ -149,6 +150,9 @@ Then, add the environment as a separte case in `main`
 ## Python
 While the results published are from the C++ implementation, a Python implementation is provided for reference.
 The API and runtime args are designed to essentially be the same between the C++ and python codebase.
+
+> [!WARNING]
+> This is not fully tested yet.
 
 The implementation is designed to work in the given framework, but it shouldn't take much work to use in your own project.
 The base RLTS algorithm resides in [libpolicyts-py](https://github.com/tuero/libpolicyts-py/blob/master/src/libpolicyts/algorithm/rlts.py),
